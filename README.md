@@ -1,222 +1,73 @@
-# MealQuest 🍽️
+<div align="center">
+  <img src="assets/icon.png" width="80" height="80" alt="MealQuest icon">
+  <h1>MealQuest</h1>
+  <p>An Android recipe browser built with Expo. Search TheMealDB, open recipes for ingredient lists and cooking steps, and save ideas on your device.</p>
+  <p>
+    <a href="#building-an-android-apk"><img src="https://img.shields.io/badge/Android_Build-168A63?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Android Build"></a>
+    <a href="#getting-started"><img src="https://img.shields.io/badge/Getting_Started-334155?style=for-the-badge" alt="Getting Started"></a>
+    <a href="App.tsx"><img src="https://img.shields.io/badge/App_Source-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="App Source"></a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Expo_SDK_54-000020?style=for-the-badge&amp;logo=expo&amp;logoColor=white" alt="Expo SDK 54">
+    <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&amp;logo=react&amp;logoColor=white" alt="React Native">
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript">
+    <img src="https://img.shields.io/badge/Firebase_Auth-C46A05?style=for-the-badge&amp;logo=firebase&amp;logoColor=white" alt="Firebase Auth">
+  </p>
+</div>
 
-MealQuest is a React Native (Expo) recipe app that lets you search meals from TheMealDB(https://www.themealdb.com/) API, view detailed ingredients and step‑by‑step instructions, save favourite recipes, and sign in with Firebase using email/password, Google, or as a guest. 
-
-## Dowload
-
-- [Download Android APK](https://expo.dev/artifacts/eas/72WukhEKWUosV2r3AEGXEv.apk)
 ---
 
 ## Features
 
-- 🔍 Search recipes by name (e.g. “biryani”, “pasta”) using TheMealDB API. 
-- 🧾 Detailed recipe view with ingredients list and numbered step‑by‑step instructions.
-- ⭐ Favourites system (per‑user) stored locally via AsyncStorage with Firebase `uid`‑scoped keys.
-- 📂 Drawer navigation with:
-  - Recipes (home)
-  - Favorites
-  - Profile (user info, appearance toggle, logout)
-- 👤 Authentication with Firebase:
-  - Email/password
-  - Google sign‑in
-  - Anonymous “Continue as guest” login. 
-- 👋 Onboarding screens shown only on first launch (AsyncStorage flag). 
-- 🎨 Custom dark UI, custom app icon, and splash. 
-
----
+- Search [TheMealDB](https://www.themealdb.com/) by recipe name, or use the random meal option.
+- Open a recipe to see its ingredients and step-by-step cooking instructions.
+- Save favorites from the recipe list and open Recipes, Favorites, or Profile from the drawer.
+- Sign in with email and password or as a guest through Firebase. Google sign-in is wired up in the UI but needs your own OAuth client configuration.
+- First-launch onboarding and a dark interface with custom Android icons and splash art.
 
 ## Tech Stack
 
-- **Frontend**: React Native (Expo managed workflow). 
-- **Navigation**: React Navigation (Native Stack + Drawer). 
-- **Auth**: Firebase Authentication (email/password, Google, anonymous). 
-- **Data**: TheMealDB public REST API for recipes. 
-- **Storage**: AsyncStorage for favourites and onboarding flag. 
-
----
+React Native with Expo SDK 54 runs the app. React Navigation handles the native stack and drawer, TheMealDB provides recipes, Firebase Authentication manages sign-in, and AsyncStorage stores local preferences.
 
 ## Getting Started
 
-### 1. Clone the repository
+Use Node.js 20.19.4 or newer, and a client or emulator compatible with Expo SDK 54.
 
 ```bash
-git clone https://github.com/<your-username>/mealquest.git
-cd mealquest
+git clone https://github.com/BlxrryFxce17/MealQuest.git
+cd MealQuest
 ```
 
-### 2. Install dependencies
+The checked-in manifest contains an invalid dependency named `undefined`. In your local clone, remove that entry before installing; `expo-auth-session` is already declared and provides the Google import.
 
 ```bash
+npm pkg delete dependencies.undefined
 npm install
-# or
-yarn install
 ```
 
-Make sure you have the Expo CLI / EAS CLI set up if you plan to build native binaries. :427:438
-
-### 3. Configure Firebase
-
-Create `src/firebaseConfig.ts` and add your Firebase config:
-
-```ts
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import {
-  getAuth,
-  initializeAuth,
-  // @ts-ignore
-  getReactNativePersistence,
-  type Auth,
-} from 'firebase/auth';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
-const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_AUTH_DOMAIN',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_STORAGE_BUCKET',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID',
-};
-
-let app;
-let authInstance: Auth;
-
-if (!getApps().length) {
-  app = initializeApp(firebaseConfig);
-  // @ts-ignore
-  authInstance = initializeAuth(app, {
-    persistence: getReactNativePersistence(AsyncStorage),
-  });
-} else {
-  app = getApp();
-  authInstance = getAuth(app);
-}
-
-export const auth = authInstance;
-export { app };
-```
-
-In the Firebase console, enable these sign‑in methods under **Authentication → Sign-in method**: 
-
-- Email/Password  
-- Google  
-- Anonymous  
-
-### 4. Configure app.json
-
-Point to your icon/splash assets in `app.json` (paths may differ):
-
-```json
-{
-  "expo": {
-    "name": "MealQuest",
-    "slug": "mealquest",
-    "scheme": "mealquest",
-    "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "package": "com.<yourname>.mealquest"
-    },
-    "": {
-      "favicon": "./assets/favicon.png"
-    }
-  }
-}
-```
-
-
-### 5. Run in development
+For a separate development project, use your Firebase Web SDK config in [`src/firebaseConfig.ts`](src/firebaseConfig.ts), enable **Email/Password** and **Anonymous** in Firebase Authentication, and keep any service-account keys out of the repository. To enable Google sign-in, also enable it in Firebase, configure the OAuth client and redirect URI for your app, and replace the placeholder client ID in [`LoginScreen.tsx`](src/screens/LoginScreen.tsx).
 
 ```bash
 npx expo start
 ```
 
-Scan the QR code with Expo Go on Android, or run on an emulator/simulator.
+Open the development server from a compatible Expo client or an Android emulator.
 
----
+## Building an Android APK
 
-## Favourites & Storage
-
-- Favourites are stored in AsyncStorage under a per‑user key:
-  - `mealquest:favorites:<uid>` for signed‑in users
-  - `mealquest:favorites:guest` for anonymous users
-- The favourites screen re-fetches meal details from TheMealDB by ID. 
-- Onboarding uses a boolean flag `mealquest:onboarded` to show intro slides only once. 
-
----
-
-## Building an APK (Android)
-
-This project uses **EAS Build**.
-
-1. Create `eas.json`:
-
-```json
-{
-  "cli": {
-    "version": ">= 0.52.0"
-  },
-  "build": {
-    "preview": {
-      "android": {
-        "buildType": "apk"
-      }
-    },
-    "production": {
-      "android": {
-        "buildType": "app-bundle"
-      }
-    }
-  }
-}
-```
-
-1. Run:
+The previous hosted APK is no longer available. The `preview` profile in [`eas.json`](eas.json) builds an APK; the `production` profile builds an Android App Bundle. To build from a fork, use your own Expo project and link its settings first.
 
 ```bash
-eas build -p android --profile preview
+npx eas-cli build -p android --profile preview
 ```
-
-Download the APK from the Expo build page and install it on your device. 
-
----
 
 ## Project Structure
 
-```text
-.
-├── App.tsx
-├── app.json
-├── eas.json
-├── src
-│   ├── firebaseConfig.ts
-│   └── screens
-│       ├── LoginScreen.tsx
-│       ├── RecipeListScreen.tsx
-│       ├── RecipeDetailScreen.tsx
-│       ├── FavoritesScreen.tsx
-│       ├── ProfileScreen.tsx
-│       └── OnboardingScreen.tsx
-└── assets
-    ├── icon.png
-    ├── adaptive-icon.png
-    ├── splash-icon.png
-    └── favicon.png
-```
+- [`App.tsx`](App.tsx): navigation and first-launch routing.
+- [`src/screens/`](src/screens/): recipe browser, recipe detail, favorites, profile, login, and onboarding.
+- [`app.json`](app.json): native app name, scheme, icon and splash assets.
+- [`eas.json`](eas.json): Android build profiles.
 
----
+## Current Limitations
 
-## Possible Improvements
-
-- Sync favourites to Firestore so they are shared across devices per user.
-- Real dark/light theme using React Context and Expo color themes. 
-- Ingredient‑based search (“cook with what I have”) and AI‑generated recipe suggestions. 
----
+Favorites are stored only on the device. The recipe list saves under a user-scoped key while the separate Favorites screen reads a legacy key, so recently saved items may not appear there. First-launch onboarding is remembered locally. No verified browser demo is available.
